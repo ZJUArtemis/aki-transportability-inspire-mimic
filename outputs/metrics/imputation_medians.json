@@ -1,0 +1,13 @@
+{
+  "age": 60.0,
+  "sex_female": 0.0,
+  "bmi": 22.892819979188342,
+  "baseline_creat": 0.8,
+  "preop_hb": 12.5,
+  "preop_albumin": 3.9,
+  "preop_bun": 16.0,
+  "preop_sodium": 137.0,
+  "preop_potassium": 3.6,
+  "emergency": 0.0,
+  "surgery_cat": 3.0
+}

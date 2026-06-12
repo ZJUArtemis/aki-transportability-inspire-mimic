@@ -1,0 +1,4 @@
+analysis,inspire_n,inspire_aki_rate,inspire_auroc,inspire_auroc_lo,inspire_auroc_hi,mimic4_n,mimic4_aki_rate,mimic4_auroc,mimic4_auroc_lo,mimic4_auroc_hi
+"Primary (AKI any stage, 7d)",1909,0.177,0.831,0.81,0.852,19344,0.336,0.683,0.675,0.692
+AKI Stage 2+ (7d),3851,0.0548,0.8338,0.8074,0.8572,19328,0.1143,0.6832,0.6704,0.6965
+AKI 48h window,3856,0.1569,0.8159,0.7987,0.8319,19312,0.3132,0.6636,0.6551,0.6739

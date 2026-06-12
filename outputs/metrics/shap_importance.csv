@@ -1,0 +1,12 @@
+feature,mean_abs_shap_inspire,mean_abs_shap_mimic4,inspire_rank,mimic4_rank
+Age (years),0.07355973,0.08095134,10,10
+Sex (female=1),0.12127273,0.10741326,7,9
+BMI (kg/m²),0.113357656,0.1378027,8,7
+Pre-op Creatinine,0.34140763,0.3779803,3,2
+Pre-op Hemoglobin,0.2392357,0.31287748,4,4
+Pre-op Albumin,0.37333086,0.31893015,2,3
+Pre-op BUN,0.18237333,0.16393928,6,6
+Pre-op Sodium,0.21012656,0.23286532,5,5
+Pre-op Potassium,0.08449801,0.13375945,9,8
+Emergency Surgery,0.060433738,0.0658756,11,11
+Surgery Category,0.68042773,0.69373643,1,1

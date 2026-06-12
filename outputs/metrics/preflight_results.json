@@ -1,0 +1,58 @@
+{
+  "inspire": {
+    "total_surgeries": 130960,
+    "adult": 130960,
+    "icu_admission": 14941,
+    "has_preop_creat": 12946,
+    "preop_creat_coverage": 0.8665,
+    "exclude_dialysis": 12946,
+    "final_cohort": 12855,
+    "aki_positive": 2281,
+    "aki_rate": 0.1774
+  },
+  "mimic4": {
+    "total_icu_stays": 94458,
+    "surgical_icu": 55454,
+    "has_surgical_proc": 23158,
+    "adult": 23158,
+    "has_preop_creat": 19754,
+    "preop_creat_coverage": 0.853,
+    "exclude_dialysis": 19545,
+    "final_cohort": 19344,
+    "aki_positive": 6506,
+    "aki_rate": 0.3363
+  },
+  "preflight_checks": {
+    "mimic4_cohort_size": {
+      "value": 19344,
+      "threshold": 5000,
+      "pass": true,
+      "msg": "MIMIC-IV最终队列: 19,344 (阈值≥5,000)"
+    },
+    "inspire_creat_coverage": {
+      "value": 0.8665,
+      "threshold": 0.6,
+      "pass": true,
+      "msg": "INSPIRE术前肌酐覆盖率: 86.7% (阈值≥60%)"
+    },
+    "mimic4_creat_coverage": {
+      "value": 0.853,
+      "threshold": 0.6,
+      "pass": true,
+      "msg": "MIMIC-IV术前肌酐覆盖率: 85.3% (阈值≥60%)"
+    },
+    "inspire_aki_rate": {
+      "value": 0.1774,
+      "threshold": 0.08,
+      "pass": true,
+      "msg": "INSPIRE AKI率: 17.7% (阈值≥8%)"
+    },
+    "mimic4_aki_rate": {
+      "value": 0.3363,
+      "threshold": 0.08,
+      "pass": true,
+      "msg": "MIMIC-IV AKI率: 33.6% (阈值≥8%)"
+    }
+  },
+  "all_checks_pass": true
+}

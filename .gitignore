@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Raw / derived patient-level data — NEVER commit (PhysioNet DUA)
+data/
+*.parquet
+*_predictions.csv
+*_test_ids.csv
+*_ids.csv
+
+# Run logs
+outputs/logs/
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
