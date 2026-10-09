@@ -1,0 +1,9 @@
+{
+  "version": "v12",
+  "primary_release_doi": "10.5281/zenodo.23257067",
+  "extended_release_published": false,
+  "full_raw_rerun_version": "v9",
+  "full_raw_rerun": true,
+  "v7_full_raw_rerun_reference": "audit/full_raw_rerun_v7.json",
+  "scope": "historical v9 raw provenance; new v12 raw-run evidence is recorded separately in audit/full_raw_rerun_v12.json"
+}

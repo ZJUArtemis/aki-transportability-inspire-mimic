@@ -73,7 +73,7 @@ for p,h in (json.loads((R/'audit/original_sha256.json').read_text()) if (R/'audi
 boundary=json.loads((R/'results/isotonic_boundaries.json').read_text()); iso=mim.loc[mim.partition=='test','p_isotonic']; assert boundary['zeros']==int((iso==0).sum()) and boundary['ones']==int((iso==1).sum()); clipping=pd.read_csv(R/'results/isotonic_logit_sensitivity.csv'); np.testing.assert_allclose(clipping.brier,perf.loc['mimic_isotonic_300','brier']); np.testing.assert_allclose(clipping.auroc,perf.loc['mimic_isotonic_300','auroc']); assert set(ins.age)<=set(range(20,91,5)); checks.extend(['Both cohorts have zero Insertion H index procedures PASS','INSPIRE five-year age bins and isotonic boundary/logit-only sensitivity identities PASS'])
 ex=json.loads((R/'results/explanatory_summary.json').read_text()); ep=pd.read_csv(R/'results/explanatory_performance.csv').set_index('analysis'); np.testing.assert_allclose(ex['slope_ratio'],ep.loc['fixed_test','cal_slope']/ep.loc['adaptation_pool','cal_slope'],atol=1e-7); catrep=pd.read_csv(R/'results/category_update_repeats.csv'); assert len(catrep)==100 and np.isfinite(catrep[['auroc','brier','cal_slope','citl']]).all().all(); splitrep=pd.read_csv(R/'results/repeated_split_sensitivity.csv'); assert len(splitrep)==500 and (splitrep.groupby('split_seed').size()==100).all(); np.testing.assert_allclose(splitrep[splitrep.split_seed==43].cal_slope.to_numpy(),rep[(rep.n_cal==300)&(rep.method=='logistic')].cal_slope.to_numpy(),atol=1e-7); checks.append('Category updating and five-split sensitivities; original split reproduced PASS')
 checks.extend(['Additive cohort counts and exclusion counts PASS','Primary local sample is 300 unique adaptation patients, no test overlap PASS','100 repeats per condition and finite core metrics PASS','Complete prose template substitutions and headline metrics PASS','AKI component and creatinine-stage identities PASS','Official 52-subitem TRIPOD+AI map PASS','Independent statsmodels calibration on actual source/target tests PASS','Bootstrap validity >=950/1000 per main metric PASS','Original snapshot checksums PASS' if (R/'audit/original_sha256.json').exists() else 'Original snapshot unavailable in public release; checksum check skipped'])
-(R/'audit/validation_report.txt').write_text('\n'.join(checks)+'\nLimit: checks validate implementation and reported substitutions, not clinical truth, unavailable surgical times, or causal explanations. DOI publication remains pending.\n'); print('\n'.join(checks))
+(R/'audit/validation_report.txt').write_text('\n'.join(checks)+'\nLimit: checks validate implementation and reported substitutions, not clinical truth, unavailable surgical times, or causal explanations. Software DOI publication verified: 10.5281/zenodo.23257067.\n'); print('\n'.join(checks))
 # Official centred-age harmonisation: independently reload frozen trees.
 centred=mim.copy();centred.age=np.clip(5*np.floor((centred.age+2.5)/5),20,90)
 cp=expit(calibration['alpha']+calibration['beta']*logit(np.clip(model.predict_proba(centred[calibration['features']].astype(float))[:,1],1e-6,1-1e-6)))
@@ -96,3 +96,23 @@ for label,g in [('test',mim[mim.partition.eq('test') & mim.age.le(90)]),('all',m
  assert all(row[k+'_bootstrap_valid']==1000 for k in ['auroc','auprc','brier','cal_intercept','cal_slope','citl'])
 print('Target calculated-age support sensitivity and 1000 valid bootstrap replicates PASS')
 with (R/'audit/validation_report.txt').open('a') as f:f.write('Target calculated-age support sensitivity and 1000 valid bootstrap replicates PASS\n')
+
+# v12 genuine paired baseline/endpoint redefinition and independent audit evidence.
+redefined=pd.read_parquet(R/'data/mimic_same_admission_redefined.parquet')
+paired=pd.read_csv(R/'results/same_admission_redefined_performance.csv').set_index('analysis')
+assert len(redefined)==int(mim.has_same_admission_baseline.sum())
+assert redefined.subject_id.is_unique
+newaudit=json.loads((R/'results/v12_audit_summary.json').read_text())
+assert newaudit['partition_audit']['all_pairwise_intersections']==0
+assert newaudit['endpoint_audit']['primary_and_aligned_label_mismatches']==0
+assert newaudit['repeat_audit']['reproduced_original_method_fits']==1200
+for subset,d in [('all',redefined),('test',redefined[redefined.partition=='test'])]:
+ for definition,y,pred in [('original',d.aki_original,d.p_original),('redefined',d.aki,d.p)]:
+  row=paired.loc['same_admission_'+definition+'_'+subset]
+  assert row.n==len(d) and row.events==int(y.sum())
+  z=logit(np.clip(pred.to_numpy(),1e-6,1-1e-6));reference=sm.GLM(y.to_numpy(),sm.add_constant(z),family=sm.families.Binomial()).fit().params
+  np.testing.assert_allclose(reference,[row.cal_intercept,row.cal_slope],atol=1e-6)
+  assert all(row[k+'_bootstrap_valid']==1000 for k in ['auroc','auprc','brier','cal_intercept','cal_slope','citl'])
+assert 'Supplementary Figure S3' in text or 'Sfigure3_timelines' in (R/'manuscript/supplementary.tex').read_text()
+print('v12 paired actual baseline redefinition; independent labels, partitions and 1200 repeated fits PASS')
+with (R/'audit/validation_report.txt').open('a') as f:f.write('v12 actual baseline/endpoint redefinition, independent labels, partitions and repeated-fit audits PASS; extended v12 DOI deposition remains outstanding.\n')

@@ -171,5 +171,6 @@
     "reg_lambda": 5,
     "reg_alpha": 0.5
   },
+  "same_admission_sensitivity": "latest eligible indexed-admission creatinine; recompute baseline time/value, AKI and frozen predictions without changing primary partitions",
   "configuration_note": "This file describes the executed constants; runtime definitions reside in scripts/01_rebuild.py, scripts/02_analyse.py and scripts/15_explanatory.py."
 }

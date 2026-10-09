@@ -36,13 +36,13 @@ Item,Topic,Location and reporting status
 18c,Protocol,Methods: analysis specification with code; retrospective exploratory sensitivities identified. No prospectively published protocol claimed.
 18d,Registration,Methods: not prospectively registered.
 18e,Data access,"Data availability: PhysioNet versions, credentialing and agreements; no patient-level public redistribution."
-18f,Code access,Code availability and release documentation. Local archive prepared; DOI publication remains outstanding.
+18f,Code access,"Primary software: published Zenodo v1, DOI 10.5281/zenodo.23257067. Extended v12 auditing and same-admission analysis code prepared; new-version deposition remains outstanding."
 19,Public involvement,Methods: no patient or public involvement.
 20a,Participant flow,"Figure 1 and S12: source, exclusions, patients and observed follow-up. Events by partition in S3."
 20b,Characteristics,"Table 1, S2/S4/S12: demographics, predictors, outcomes, missingness and follow-up; treatment distributions not extracted."
 20c,Cohort comparison,Table 1 and S2/S8 compare cohorts; Results discusses differences.
 21,Analysis denominators,Table 2 and S3/S4/S7/S10/S11 report patients and outcome events per analysis.
-22,Model access,Source-model access is subject to the INSPIRE Korea Credentialed Health Data License 1.0.0; authorised users can regenerate it. MIMIC target-fitted updates/refits require credentialed PhysioNet sharing. Model-generation code provided; fitted files excluded from submission and public software archives. DOI outstanding.
+22,Model access,Source-model access is subject to the INSPIRE Korea Credentialed Health Data License 1.0.0; authorised users can regenerate it. MIMIC target-fitted updates/refits require credentialed PhysioNet sharing. Model-generation code provided; fitted files excluded from submission and public software archives. Model-generation code archived at https://doi.org/10.5281/zenodo.23257067 (software release v1).
 23a,Performance reporting,"Table 2; S4/S7/S10/S11; calibration and decision curves. 1,000-bootstrap metric intervals; repeated-sample distributions separate. Sparse subgroups explicitly not estimated."
 23b,Cluster variation,Not estimated across multiple hospitals per country. Institution-specific and subgroup results are descriptive.
 24,Updated models,"Tables 2–4/S9; primary local coefficients, isotonic mapping and reproducible fixed-configuration retraining. Test performance is independent of local fitting."

@@ -1,11 +1,6 @@
 data/
 audit/
-models/
-results/
-tables/
-figures/
 logs/
-manuscript/
 __pycache__/
 *.aux
 *.log

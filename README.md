@@ -1,46 +1,35 @@
-# INSPIRE to MIMIC-IV AKI analysis software
+# INSPIRE to MIMIC-IV AKI analysis
 
 Code-only publication candidate prepared on 2026-10-09.
 
 This archive contains the complete scientific reconstruction and analysis code, pinned Python environment, analysis definitions and document-generation templates. It accompanies the Scientific Reports revision of “External transportability and recalibration of a surgical ICU acute kidney injury model from INSPIRE to MIMIC-IV”. Author: Ge Gao, The First Affiliated Hospital, Zhejiang University School of Medicine.
 
-## Included files
+## Version and archive
 
-- `scripts/`: cohort construction, model fitting, bootstrap evaluation, repeated local adaptation, centred-age, calculated-age-at-most-90 and temporal sensitivities, descriptive selection summaries, figures/tables and independent consistency checks.
-- `templates/`: manuscript-generation template, TRIPOD+AI reporting map, references and LaTeX dependencies.
-- `config/analysis_design.json`: executed constants and analysis definitions; runtime definitions are in the scripts.
-- `run_all.py`: runs the scientific stages in dependency order.
-- `requirements.txt` and `environment.yml`: pinned environment.
-- `.zenodo.json`: deposition metadata; `LICENSE`: MIT licence for the code.
+This candidate implements manuscript v12, including independent procedure–ICU, endpoint, partition and repeated-adaptation audits and actual same-admission baseline/endpoint redefinition. Primary software v1 is published at https://doi.org/10.5281/zenodo.23257067. That immutable archive does not contain the added v12 script. Deposit this candidate as a new version of the existing Zenodo record; do not describe it as already archived under the v1 DOI. The public development repository is https://github.com/ZJUArtemis/aki-transportability-inspire-mimic.
 
-## Run from authorised raw data
+## Inputs and environment
 
-1. Obtain credentialed INSPIRE 1.3 and MIMIC-IV 3.1 access through PhysioNet. Respect their Data Use Agreements.
-2. Keep `inspire/physionet.org/files/inspire/1.3/` and `mimic/data/physionet.org/files/mimiciv/3.1/` under a common local root.
-3. Create the Python environment described by `environment.yml` or install `requirements.txt` with its Python version.
-4. Set `VITALDB_ROOT` to the common local root; run `python run_all.py` from the extracted archive. This creates output directories and reconstructs the study from the original files; do not reuse caches from other database versions.
-5. To compile generated documents, install TeX Live with the Scientific Reports class dependencies, longtable, caption, array, lineno, xurl, etoolbox, T1 font encoding and Latin Modern. The class and bibliography style are included in `templates/`. Compile generated `manuscript/main.tex` with pdflatex, bibtex, then pdflatex twice; compile `supplementary.tex` with pdflatex twice.
+Obtain authorised INSPIRE 1.3 and MIMIC-IV 3.1 access. Retain `inspire/physionet.org/files/inspire/1.3` and `mimic/data/physionet.org/files/mimiciv/3.1` under a common root. Use Python 3.10 and the pinned requirements/environment. No patient data, identifier tables, fitted models or detailed ICD-frequency tables are included. Broad careunit, cohort-flow and subgroup aggregates are not subject to a universal small-cell rule.
 
-The pipeline covers 01 reconstruction; 02 model development/calibration, 1,000 bootstrap replicates and repeated local adaptation; 15 category exploration/five target splits/centred-age sensitivity; 17 baseline-availability selection; 18 centred-age evaluation; 19 careunit aggregates; 03 tables and figures; 06 independent temporal audit; 04 document generation; independent calibration and numerical consistency checks. Some stage-18 work is also called by stage 15, matching the validated release pipeline.
+## Reproduce
 
-## Reproduction and analysis scope
+Set `VITALDB_ROOT` to the common input root and run `python run_all.py` from a new extraction of this archive. Do not copy prior laboratory caches. Local execution creates restricted `data/`, `audit/`, `models/` and logs; keep these local. Outputs are aggregate CSV/JSON in `results/` and `tables/`, PDF/PNG in `figures/`, and TeX in `manuscript/`.
 
-This code-only ZIP is the exact DOI-target artifact. Validate it by extracting to an empty directory and executing `run_all.py` once from authorised raw inputs. A separate author-side validation receipt records the ZIP filename and SHA256, all executed script/template/font hashes, and comparisons of regenerated outputs. Receipts are kept outside this ZIP to avoid self-referential archive hashes. Stored outputs are omitted and regenerated locally. Figures use bundled Liberation Sans 2.1.5 TrueType fonts under the included SIL Open Font License. Bootstrap intervals condition on fitted models; local-sampling empirical intervals describe repeated fits, not full-pipeline uncertainty. The analysis is retrospective and not prospectively registered.
+Stage 01 reconstructs cohorts; 02 trains and source-calibrates models and evaluates external and local performance; 15 evaluates category updates and five target splits; 17 checks baseline selection; 18 assesses age measurement/support; 19 produces complete broad careunit aggregates; 23 independently reproduces indexing, patient splits, endpoint labels and all 1,200 original-method local fits, and genuinely recomputes same-admission baselines and endpoints; 03 generates primary figures/tables; 06 checks timing; 04 generates manuscript/supplement; final scripts independently verify calibration and reported numbers. Stage 23 also generates the prediction/outcome timeline. `config/analysis_design.json` documents executed seeds, windows and retrospective choices.
 
-The prediction cutoffs, conservative MIMIC procedure-date linkage, asymmetric observation windows, Insertion-H exclusions and source/target age definitions are specified in code and configuration. The model is a research tool; no clinical deployment threshold or universal recalibration sample size is established.
+Compile main.tex with pdflatex, bibtex and pdflatex twice; supplementary.tex with pdflatex twice. TeX Live needs the included class/style and longtable, caption, array, lineno, xurl, etoolbox, T1 font encoding and Latin Modern. Figures use bundled Liberation Sans fonts under the included SIL Open Font License.
 
-## Restricted inputs and generated outputs
+## Definitions and uncertainty
 
-Raw source files, patient-level derived records, identifiers, split IDs, laboratory caches, fitted model files, stored results, manuscript PDFs and reviewer correspondence are absent from this archive. Authorised local execution generates restricted `data/`, `audit/` and `models/` directories. Retain those locally. MIMIC-derived model sharing must use PhysioNet under the source agreement: https://physionet.org/content/mimiciv/3.1/.
+One earliest eligible encounter is retained per patient. Insertion root H is excluded in both databases. Source predictors precede anaesthesia; target predictors precede procedure-date midnight. Date linkage does not confirm clinical surgery–ICU correspondence. The strict next-day sensitivity reapplies selection and can re-index a patient. MIMIC outcomes are in (D+1 day, min(D+7 days, discharge)], ending at midnight starting D+7; INSPIRE outcomes start after operation end and end at operation start plus seven days or discharge.
 
-Detailed ICD-specific frequency tables generated during reconstruction are withheld from public distribution. Broad careunit, cohort-flow and subgroup aggregates use the explicitly scoped reporting policy in the manuscript; no universal small-cell suppression threshold is claimed.
+Source training uses five-fold selection; separate validation fits logistic calibration and the untouched test evaluates it. Seed 42 defines source partitions; seed 43 defines the target adaptation pool/fixed test. Local seeds 1000–1099 draw stratified samples without replacement within each draw; repeated draws may overlap. All methods at n=300 use identical samples. Bootstrap seed 42001 and 1,000 resamples quantify uncertainty conditional on fitted models. Empirical 2.5th–97.5th percentiles across adaptation samples are conditional on one fixed test and are not population confidence intervals. No universal sufficient calibration sample size is recommended.
 
-## Data citations
+Same-admission redefinition retains original primary patient partitions and windows. It replaces baseline with the latest eligible index-admission creatinine, recomputes labels/stages and the baseline predictor, then applies the frozen source model/calibration. It is an exploratory paired sensitivity; it does not change the primary model or remove availability selection bias. Exact data rules are in the executable scripts.
 
-- Lim and Lee (2024), INSPIRE 1.3, PhysioNet. https://doi.org/10.13026/46m4-f655
-- Johnson et al. (2024), MIMIC-IV 3.1, PhysioNet. https://doi.org/10.13026/kpb9-mt58
-- Pollard et al. (2026), PhysioNet as a global platform for biomedical research, Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+## Licence and verification
 
-The source model is trained only on INSPIRE and is subject to its Korea Credentialed Health Data License 1.0.0. Target-fitted updates/refits are MIMIC-derived. Both fitted-model sets are excluded.
+Software is MIT licensed. INSPIRE-derived fitted model access is governed by the Korea Credentialed Health Data License 1.0.0; target-fitted MIMIC models require credentialed PhysioNet sharing. Authorised users regenerate these files locally. Do not upload local generated patient data, partition lists, laboratory timings or fitted models.
 
-The code DOI is assigned by Zenodo upon publication. No DOI has been issued for this archive at preparation time.
+A complete v12 run and artifact comparisons are recorded separately by the manuscript team. Historical v9 provenance remains labelled as historical; it is not substituted for a new v12 raw run. Checksums for the upload candidate are retained outside this archive in the local audit directory.
