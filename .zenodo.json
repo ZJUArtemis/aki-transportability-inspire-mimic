@@ -1,0 +1,19 @@
+{
+  "title": "External transportability and recalibration of a surgical ICU acute kidney injury model from INSPIRE to MIMIC-IV",
+  "version": "v10",
+  "upload_type": "software",
+  "description": "Reproducible source code for preoperative cohort construction, INSPIRE model development and source calibration, external MIMIC-IV validation, repeated local adaptation, bootstrap uncertainty, sensitivity analyses, and programmatic manuscript tables/figures. Software version v10. Raw data, patient-level derived data, fitted model files, stored result outputs and reviewer correspondence are excluded. Requires authorised access to INSPIRE 1.3 and MIMIC-IV 3.1.",
+  "creators": [
+    {
+      "name": "Gao, Ge",
+      "affiliation": "The First Affiliated Hospital, Zhejiang University School of Medicine"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "AKI",
+    "INSPIRE",
+    "MIMIC-IV",
+    "calibration"
+  ]
+}

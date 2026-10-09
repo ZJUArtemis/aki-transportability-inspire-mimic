@@ -1,0 +1,53 @@
+Item,Topic,Location and reporting status
+1,Study title,"Title names external transportability, model, target surgical ICU population and AKI."
+2,Abstract,"Abstract includes patient counts, timing, source calibration, test performance, uncertainty and conclusions."
+3a,Clinical context,Introduction paragraphs 1–3; AKI models and calibration literature.
+3b,Research purpose,Introduction objectives; intended preoperative research use for surgical ICU clinicians. No implementation evaluated.
+3c,Group differences,"Introduction and Discussion: sex, baseline creatinine and possible classification differences; no equity claim."
+4,Objectives,"Introduction final paragraph: development, external evaluation and local updating."
+5a,Data origins,"Methods: routine-care databases, versions, single centres. Representativeness limitations in Discussion."
+5b,Study periods,"Methods gives source periods: INSPIRE 2011–2020, MIMIC-IV 3.1 2008–2022. Selected cohorts are not calendar-matched; MIMIC shifted dates and ICD-10 restriction limit comparability."
+6a,Institutions,Methods: Seoul National University Hospital; Beth Israel Deaconess Medical Center.
+6b,Eligibility,"Methods procedure–ICU linkage, Figure 1, S6/S12. Source released ages 18–90; target calculated ages >=18 without upper bound. Calculated-age-at-most-90 sensitivity with 1000 bootstrap replicates in S16 addresses asymmetric age support; exact older target ages remain de-identified."
+6c,Treatments,Methods predictors: perioperative treatments were not model inputs or interventions. Treatment-dependent ascertainment remains a limitation.
+7,Preprocessing,"Methods: positive numeric labs, time sorting, deterministic ties, one patient record, one-hot procedure encoding, temporal assertions."
+8a,Endpoint,"Methods and S4/S8: operational creatinine phenotype, windows and stage limits. Same algorithm by recorded sex; physiological equivalence not assumed."
+8b,Outcome assessment,"Not applicable: deterministic extraction, no subjective adjudicators."
+8c,Outcome blinding,Programmatic outcomes without clinical adjudication. Timing checks exclude future predictors; no separate assessor blinding procedure.
+9a,Input choice,Methods features: clinical relevance and availability; no outcome-based univariate screening. BMI removed after timing audit.
+9b,Input definitions,"Methods and S6/S8 provide units, timing and coding. Recorded routine-care measurements; no new blinded predictor assessors."
+9c,Input assessors,Not applicable: structured database variables; original routine-care assessor demographics unavailable.
+10,Study size,"Methods sample-size paragraph: all eligible available patients; no prospective calculation. Repetition study describes precision, not sufficiency."
+11,Missingness,Table 1 and S2; XGBoost native paths. Logistic comparator imputer fitted only on training. Baseline/follow-up exclusions in Figure 1.
+12a,Partitions,"Methods development and external adaptation; S3 patient/event counts. One encounter per patient, disjoint partitions."
+12b,Transforms,Methods: 17 inputs from ten groups; category indicators; logistic training-set scaling and imputation.
+12c,Model fitting,"Methods and S3: five configurations, five folds, training log loss objective, independent validation calibration. No early stopping."
+12d,Heterogeneity,Two institutions evaluated separately; procedure and demographic subgroups in S4/S11. No multi-cluster random-effects analysis.
+12e,Evaluation measures,"Methods metrics: AUROC, AUPRC, Brier, joint intercept/slope, CITL, calibration curves and exploratory decision curves."
+12f,Local updating,Methods adaptation; fixed test and same 300-patient samples for three methods. Local sample-size experiment.
+12g,Prediction computation,Methods source-calibration equation; frozen XGBoost JSON and calibration coefficients with reproducible code.
+13,Class balance,"Methods: stratified partitions, no class weighting or oversampling. Local stratification limits sampling variability."
+14,Fairness,"Sex-specific descriptive evaluation and outcome components; no fairness constraint, optimisation, or causal bias claim."
+15,Risk output,Continuous probabilities; no clinical risk categories. DCA thresholds 0.05–0.50 exploratory. No individual prediction intervals.
+16,Setting differences,"Table 1, S2/S8 and Discussion explicitly distinguish clinical, predictor and endpoint differences."
+17,Ethics,"Methods study design and ethics: original database IRBs, consent waivers and secondary-use statement."
+18a,Support,Acknowledgements: no funding.
+18b,Disclosures,Competing interests declaration.
+18c,Protocol,Methods: analysis specification with code; retrospective exploratory sensitivities identified. No prospectively published protocol claimed.
+18d,Registration,Methods: not prospectively registered.
+18e,Data access,"Data availability: PhysioNet versions, credentialing and agreements; no patient-level public redistribution."
+18f,Code access,Code availability and release documentation. Local archive prepared; DOI publication remains outstanding.
+19,Public involvement,Methods: no patient or public involvement.
+20a,Participant flow,"Figure 1 and S12: source, exclusions, patients and observed follow-up. Events by partition in S3."
+20b,Characteristics,"Table 1, S2/S4/S12: demographics, predictors, outcomes, missingness and follow-up; treatment distributions not extracted."
+20c,Cohort comparison,Table 1 and S2/S8 compare cohorts; Results discusses differences.
+21,Analysis denominators,Table 2 and S3/S4/S7/S10/S11 report patients and outcome events per analysis.
+22,Model access,Source-model access is subject to the INSPIRE Korea Credentialed Health Data License 1.0.0; authorised users can regenerate it. MIMIC target-fitted updates/refits require credentialed PhysioNet sharing. Model-generation code provided; fitted files excluded from submission and public software archives. DOI outstanding.
+23a,Performance reporting,"Table 2; S4/S7/S10/S11; calibration and decision curves. 1,000-bootstrap metric intervals; repeated-sample distributions separate. Sparse subgroups explicitly not estimated."
+23b,Cluster variation,Not estimated across multiple hospitals per country. Institution-specific and subgroup results are descriptive.
+24,Updated models,"Tables 2–4/S9; primary local coefficients, isotonic mapping and reproducible fixed-configuration retraining. Test performance is independent of local fitting."
+25,Interpretation,"Continuous Discussion: source/external calibration, prior literature, local sampling and sex-dependent outcome considerations."
+26,Limitations,"Discussion: temporal ambiguity, selection, outcome windows, dialysis, missingness, two centres, conditional uncertainty and audit-informed revisions."
+27a,Input quality,Methods missing-value rules and Discussion: prospective input validation and missingness-shift assessment required; research-only tool.
+27b,User requirements,Methods ancillary analyses: authorised researchers need Python and data-definition expertise. No clinical interface evaluated.
+27c,Further evaluation,Discussion conclusion: multicentre/prospective validation and impact study before bedside use.
